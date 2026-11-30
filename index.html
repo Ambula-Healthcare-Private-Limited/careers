@@ -25,7 +25,38 @@
 <meta name="twitter:title" content="We're hiring: Lab Technician (MLT) & X-Ray Technician (MRT) – Paradeep">
 <meta name="twitter:description" content="Ambula Healthcare Diagnostic Center, Paradeep. Free bachelor accommodation + subsidised food. Apply online in 3 minutes.">
 <meta name="twitter:image" content="https://ambula-healthcare-private-limited.github.io/careers/assets/og-image.jpg">
-<link rel="icon" href="https://ambula.app/favicon.ico">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Ambula Healthcare Pvt Ltd">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ambula.app/#organization",
+      "name": "Ambula Healthcare Pvt Ltd",
+      "alternateName": "Ambula",
+      "url": "https://ambula.app",
+      "logo": "https://ambula-healthcare-private-limited.github.io/careers/assets/icon-512.png",
+      "email": "careers@ambula.app",
+      "telephone": "+91-8144301610"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ambula-healthcare-private-limited.github.io/careers/#webpage",
+      "url": "https://ambula-healthcare-private-limited.github.io/careers/",
+      "name": "Hiring MLT & X-Ray Technicians – Paradeep | Ambula Healthcare",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://ambula.app/#organization" },
+      "primaryImageOfPage": "https://ambula-healthcare-private-limited.github.io/careers/assets/og-image.jpg"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -72,6 +103,8 @@ a{color:var(--navy)}
 .code{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:2px 7px;letter-spacing:.06em}
 .role h3{font-size:17px;font-weight:700}
 .role h4{margin:4px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.role .more{font-size:13.5px;font-weight:600;text-decoration:none;margin-top:2px;align-self:flex-start}
+.role .more:hover{text-decoration:underline}
 .role ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:3px}
 .perks{display:flex;flex-wrap:wrap;gap:8px 14px;padding:14px 24px;border-top:1px solid var(--line);background:var(--tint)}
 .perk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--deep)}
@@ -194,6 +227,7 @@ footer .wa-btn:hover{background:#168F44}
           <li>DMLT / B.Sc MLT or equivalent</li>
           <li>Freshers and experienced candidates</li>
         </ul>
+        <a class="more" href="lab-technician/">Full job details →</a>
       </section>
       <section class="role" aria-labelledby="jd-mrt">
         <div class="role-head"><span class="code">MRT</span><h3 id="jd-mrt">X-Ray Technician</h3></div>
@@ -209,6 +243,7 @@ footer .wa-btn:hover{background:#168F44}
           <li>DMRT / B.Sc Radiology or equivalent</li>
           <li>Freshers and experienced candidates</li>
         </ul>
+        <a class="more" href="x-ray-technician/">Full job details →</a>
       </section>
     </div>
 
@@ -378,6 +413,11 @@ function setPosition(pos){
   document.getElementById("skillsArea").hidden = false;
 }
 form.querySelectorAll('input[name="position"]').forEach(r => r.addEventListener("change", e => { setPosition(e.target.value); clearErr("position"); }));
+{ // ?role=mlt or ?role=mrt (from the job detail pages) picks the job in step 1
+  const want = (new URLSearchParams(window.location.search).get("role") || "").toLowerCase();
+  const r = document.getElementById(want === "mlt" ? "pos-mlt" : want === "mrt" ? "pos-mrt" : "");
+  if(r){ r.checked = true; setPosition(r.value); }
+}
 qualSel.addEventListener("change", () => { qualOtherWrap.hidden = qualSel.value !== "Other"; });
 form.expYears.addEventListener("change", () => { document.getElementById("employerWrap").hidden = !form.expYears.value || form.expYears.value === "Fresher"; });
 

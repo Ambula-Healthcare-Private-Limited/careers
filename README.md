@@ -48,3 +48,12 @@ Each submission adds one row: date/time (IST), reference number (e.g. `AMB-26111
 - Until `SCRIPT_URL` is set, the form validates input but shows "Applications are not open yet" on submit.
 - Resume upload is required; PDF, DOC, DOCX, JPG or PNG up to 5 MB.
 - Applicant data is personal information. Share the sheet and the resume folder only with the HR team.
+
+## Search engines & Google Jobs
+
+- Each job has its own page with `JobPosting` structured data (what Google Jobs reads):
+  `lab-technician/` and `x-ray-technician/`. Their "Apply" buttons open the form with the job pre-selected (`?role=mlt` / `?role=mrt`).
+- `datePosted` is 2026-11-16 and `validThrough` is 2027-01-31. **When a post is filled, change `validThrough` to a past date or delete that page**, otherwise Google keeps listing it. Extend the date if you are still hiring.
+- `sitemap.xml` lists all three pages. Submit it in Google Search Console (URL-prefix property for `https://ambula-healthcare-private-limited.github.io/careers/`) and in Bing Webmaster Tools.
+- Test a job page with Google's Rich Results Test: https://search.google.com/test/rich-results
+- Favicon: `favicon.svg` / `favicon.ico`, `apple-touch-icon.png`, icons in `assets/`, and `site.webmanifest`.
