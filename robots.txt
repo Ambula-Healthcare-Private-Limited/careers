@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ambula-healthcare-private-limited.github.io/careers/sitemap.xml
+Sitemap: https://jobs.ambula.care/sitemap.xml
