@@ -57,3 +57,9 @@ Each submission adds one row: date/time (IST), reference number (e.g. `AMB-26111
 - `sitemap.xml` lists all three pages. Submit it in Google Search Console (URL-prefix property for `https://ambula-healthcare-private-limited.github.io/careers/`) and in Bing Webmaster Tools.
 - Test a job page with Google's Rich Results Test: https://search.google.com/test/rich-results
 - Favicon: `favicon.svg` / `favicon.ico`, `apple-touch-icon.png`, icons in `assets/`, and `site.webmanifest`.
+
+## Domain
+
+- The site is served at **https://jobs.ambula.care/** (GitHub Pages custom domain, `CNAME` file). DNS for ambula.care is at Namecheap:
+  `CNAME jobs → ambula-healthcare-private-limited.github.io.`, plus URL redirects for `@` and `www` to https://ambula.app/.
+- Old links to `ambula-healthcare-private-limited.github.io/careers/…` redirect to the new address automatically.
